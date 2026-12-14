@@ -22,8 +22,15 @@
           <input
             type="text"
             formControlName="title"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500 placeholder-gray-400"
             placeholder="Titre de l'événement" />
+          @if (eventForm.get('title')?.invalid && eventForm.get('title')?.touched) {
+            <div class="text-red-400 text-sm">
+              @if (eventForm.get('title')?.hasError("required")) {
+                <span>Champs requis</span>
+              }
+            </div>
+          }
         </div>
 
         <div>
@@ -33,8 +40,15 @@
           <textarea
             formControlName="description"
             rows="3"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500 placeholder-gray-400"
             placeholder="Description de l'événement"></textarea>
+          @if (eventForm.get('description')?.invalid && eventForm.get('description')?.touched) {
+            <div class="text-red-400 text-sm">
+              @if (eventForm.get('description')?.hasError("required")) {
+                <span>Champs requis</span>
+              }
+            </div>
+          }
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -45,7 +59,14 @@
             <input
               type="datetime-local"
               formControlName="date"
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500" />
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500 placeholder-gray-400" />
+            @if (eventForm.get('date')?.invalid && eventForm.get('date')?.touched) {
+              <div class="text-red-400 text-sm">
+                @if (eventForm.get('date')?.hasError("required")) {
+                  <span>Champs requis</span>
+                }
+              </div>
+            }
           </div>
 
           <div>
@@ -55,10 +76,17 @@
             <select
               formControlName="category"
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500">
-              <option *ngFor="let cat of categories" [value]="cat" [disabled]="cat === 'Tous'">
+              <option class="placeholder-gray-400" *ngFor="let cat of categories" [value]="cat" [disabled]="cat === 'Tous'">
                 {{ cat }}
               </option>
             </select>
+            @if (eventForm.get('category')?.invalid && eventForm.get('category')?.touched) {
+              <div class="text-red-400 text-sm">
+                @if (eventForm.get('category')?.hasError("required")) {
+                  <span>Champs requis</span>
+                }
+              </div>
+            }
           </div>
         </div>
 
@@ -69,8 +97,15 @@
           <input
             type="text"
             formControlName="location"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500 placeholder-gray-400"
             placeholder="Lieu de l'événement" />
+          @if (eventForm.get('location')?.invalid && eventForm.get('location')?.touched) {
+            <div class="text-red-400 text-sm">
+              @if (eventForm.get('location')?.hasError("required")) {
+                <span>Champs requis</span>
+              }
+            </div>
+          }
         </div>
 
         <div>
@@ -80,7 +115,7 @@
           <input
             type="url"
             formControlName="image_url"
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500"
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-ucad-500 placeholder-gray-400"
             placeholder="https://example.com/image.jpg" />
         </div>
 

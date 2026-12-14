@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
-import {NgForOf, NgIf} from "@angular/common";
+import {NgForOf} from "@angular/common";
 import {UniversityEvent} from '../../../../core/models/event.model';
 import {EventService} from '../../event.service';
 
@@ -9,7 +9,6 @@ import {EventService} from '../../event.service';
   imports: [
     FormsModule,
     NgForOf,
-    NgIf,
     ReactiveFormsModule
   ],
   standalone: true,
@@ -69,6 +68,10 @@ export class EventForm implements OnInit{
           complete: () => this.closeModal(),
         })
       }
+    }
+    else {
+      console.log("Une erreur s'est produite");
+      console.log(this.eventForm.get('date')?.errors);
     }
   }
 
